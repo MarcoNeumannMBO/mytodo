@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Features;
 use Livewire\Volt\Volt;
+use App\Http\Controllers\TaskController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -29,4 +30,8 @@ Route::middleware(['auth'])->group(function () {
             ),
         )
         ->name('two-factor.show');
+
+    Route::resource('tasks', TaskController::class);
+    Route::patch('tasks/{task}/toggle', [TaskController::class, 'toggle'])
+        ->name('tasks.toggle');
 });
